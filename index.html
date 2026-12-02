@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Dream Property is a New Zealand online property marketplace for rentals, sales, commercial leases and flatmates. Currently in early access for selected agencies." name="description"/>
 <meta content="#040B15" name="theme-color"/>
-<title>Dream Property</title>
+<title>Dream Property | Property Marketplace</title>
 <link href="https://www.dreamproperty.co.nz/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Dream Property" property="og:site_name"/>
@@ -97,7 +97,7 @@ p{color:var(--muted)}
 .search-field.wide{grid-column:span 2}
 .search-field span{color:var(--muted);font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .search-field input,.search-field select{width:100%;min-height:52px;padding:0 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:rgba(255,255,255,.04);color:var(--white);transition:border-color var(--transition),background var(--transition)}
-.search-field select option{background:var(--navy-light);color:var(--white)}
+.search-field input[type=date],.search-field select{-webkit-appearance:none;appearance:none;text-align:left}.search-field input[type=date]{min-height:52px}.search-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23AAB4C2' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}.search-field select option{background:var(--navy-light);color:var(--white)}
 .search-field input::placeholder{color:rgba(170,180,194,.7)}
 .search-field input:focus,.search-field select:focus{outline:none;border-color:var(--gold);background:rgba(214,184,120,.06)}
 .search-form .button{width:100%}
@@ -186,7 +186,7 @@ p{color:var(--muted)}
 .watch-list .listing-body{padding:16px 56px 16px 18px}
 .watch-list .heart{top:10px;right:10px;width:36px;height:36px}
 @media(max-width:900px){.login-grid,.listing-grid{grid-template-columns:1fr 1fr}.contact-layout{grid-template-columns:1fr;gap:50px}.footer-main{flex-direction:column}.footer-nav{width:100%}}
-@media(max-width:650px){.container{width:min(1180px,calc(100% - 48px))}.section{padding:80px 0}.header-inner{min-height:78px}.brand-name{font-size:1.05rem}.brand-logo{width:40px;height:40px}.hero-content{padding:130px 0 90px}.login-grid,.listing-grid{grid-template-columns:1fr}.service-card{min-height:250px;padding:28px}.service-card h3{margin-top:35px}.footer-nav{grid-template-columns:1fr 1fr;gap:28px 20px}.modal{padding:12px}.modal-panel{max-height:calc(100svh - 24px);padding:32px 24px}.modal-panel h2{font-size:2.3rem}.lang-toggle .lang-label,.header-btn .btn-label,.brand-name{display:none}.lang-toggle,.header-btn{min-width:42px;padding:0 10px}.header-btn.solid .btn-label{display:inline}.search-field.wide{grid-column:auto}.search-panel{padding:10px}.dev-notice{font-size:.74rem}}
+@media(max-width:650px){.container{width:min(1180px,calc(100% - 48px))}.section{padding:80px 0}.header-inner{min-height:78px}.brand-name{font-size:1.05rem}.brand-logo{width:40px;height:40px}.hero-content{padding:130px 0 90px}.login-grid,.listing-grid{grid-template-columns:1fr}.service-card{min-height:250px;padding:28px}.service-card h3{margin-top:35px}.footer-nav{grid-template-columns:1fr 1fr;gap:28px 20px}.modal{padding:12px}.modal-panel{max-height:calc(100svh - 24px);padding:32px 24px}.modal-panel h2{font-size:2.3rem}.lang-toggle .lang-label,.header-btn[data-modal="watchlist"] .btn-label,.header-btn.solid{display:none}.site-header .brand{gap:8px}.site-header .brand-name{font-size:.95rem}.header-actions{gap:8px}.lang-toggle,.header-btn{min-width:42px;padding:0 12px;font-size:.74rem}.search-panel{padding:10px}.search-form{grid-template-columns:1fr 1fr;gap:10px;padding:0 2px 2px}.search-field.wide,.search-form .button,.search-field:nth-last-child(2):nth-child(even){grid-column:1/-1}.search-field input,.search-field select{font-size:16px;min-width:0}.search-tab{padding:0 16px}.dev-notice{font-size:.74rem}}@media(max-width:380px){.container{width:calc(100% - 32px)}.header-actions{gap:6px}.lang-toggle,.header-btn{padding:0 9px;min-width:38px}.brand-logo{width:34px;height:34px}.site-header .brand-name{font-size:.85rem}.site-header .brand{gap:6px}.search-form{grid-template-columns:1fr}.search-field:nth-last-child(2):nth-child(even){grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}.hero-video video{display:none}}
 </style>
 </head>
@@ -205,7 +205,7 @@ p{color:var(--muted)}
 </a>
 <div class="header-actions">
 <button type="button" class="header-btn" data-modal="watchlist" aria-label="Watchlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="btn-label" data-i18n="nav.watchlist">Watchlist</span><span class="count" id="watchCount" hidden>0</span></button>
-<button type="button" class="header-btn" data-modal="login"><span class="btn-label" data-i18n="nav.login">Login</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="display:none"></svg></button>
+<button type="button" class="header-btn" data-modal="login"><span class="btn-label" data-i18n="nav.login">Login</span></button>
 <button type="button" class="header-btn solid" data-modal="signup"><span class="btn-label" data-i18n="nav.signup">Sign Up</span></button>
 <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to Chinese" title="中文 / Chinese">
   <span class="lang-glyph" id="langGlyph">中</span>
@@ -303,6 +303,7 @@ p{color:var(--muted)}
 </div>
 <div>
 <span class="footer-heading" data-i18n="footer.company">Company</span>
+<a href="/about" data-i18n="footer.about">About Us</a>
 <a href="#contact" data-i18n="footer.contact">Contact</a>
 </div>
 <div>
@@ -511,7 +512,7 @@ p{color:var(--muted)}
       "contact.eyebrow":"Get In Touch","contact.ready":"Want to","contact.nightmare":"list with Dream Property","contact.q":"?",
       "contact.desc":"Access is currently limited to a small group of selected agencies while we build and test the platform. Email us to discuss using Dream Property.",
       "contact.emailLabel":"Email Us","contact.sendEmail":"Send an email →",
-      "footer.listings":"Listings","footer.company":"Company","footer.contact":"Contact","footer.access":"Access",
+      "footer.listings":"Listings","footer.company":"Company","footer.about":"About Us","footer.contact":"Contact","footer.access":"Access",
       "footer.privacy":"Privacy Policy","footer.terms":"Terms & Conditions",
       "modal.welcome":"Welcome back","modal.username":"Username","modal.password":"Password","modal.noAccount":"Don’t have an account?","modal.haveAccount":"Already have an account?",
       "modal.loginError":"Incorrect Username / Password. Please Try Again.",
@@ -538,7 +539,7 @@ p{color:var(--muted)}
       "contact.eyebrow":"联系我们","contact.ready":"想要","contact.nightmare":"在 Dream Property 发布房源","contact.q":"吗？",
       "contact.desc":"在我们开发和测试平台期间，访问权限仅限于少数经过挑选的中介公司。欢迎发邮件与我们洽谈使用事宜。",
       "contact.emailLabel":"发邮件给我们","contact.sendEmail":"发送邮件 →",
-      "footer.listings":"房源","footer.company":"公司","footer.contact":"联系","footer.access":"访问",
+      "footer.listings":"房源","footer.company":"公司","footer.about":"关于我们","footer.contact":"联系","footer.access":"访问",
       "footer.privacy":"隐私政策","footer.terms":"条款与条件",
       "modal.welcome":"欢迎回来","modal.username":"用户名","modal.password":"密码","modal.noAccount":"还没有账户？","modal.haveAccount":"已有账户？",
       "modal.loginError":"用户名或密码不正确，请重试。",
