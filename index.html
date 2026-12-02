@@ -3,397 +3,192 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Dream Property provides professional real estate services across Auckland and builds a real estate management app for property companies. Experience stress-free property management." name="description"/>
+<meta content="Dream Property is a New Zealand online property marketplace for rentals, sales, commercial leases and flatmates. Currently in early access for selected agencies." name="description"/>
 <meta content="#040B15" name="theme-color"/>
-<title>Dream Property</title>
+<title>Dream Property | Property Marketplace</title>
 <link href="https://www.dreamproperty.co.nz/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Dream Property" property="og:site_name"/>
-<meta content="Dream Property" property="og:title"/>
-<meta content="Professional real estate services with Dream Property. Expert care for your New Zealand investment property." property="og:description"/>
+<meta content="Dream Property | Property Marketplace" property="og:title"/>
+<meta content="A New Zealand online marketplace for rentals, sales, leases and flatmates. Early access for selected agencies." property="og:description"/>
 <meta content="https://www.dreamproperty.co.nz/" property="og:url"/>
 <meta content="https://www.dreamproperty.co.nz/images/link-preview.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Dream Property" name="twitter:title"/>
-<meta content="Professional real estate services with Dream Property." name="twitter:description"/>
+<meta content="Dream Property | Property Marketplace" name="twitter:title"/>
+<meta content="A New Zealand online marketplace for rentals, sales, leases and flatmates." name="twitter:description"/>
 <meta content="https://www.dreamproperty.co.nz/images/link-preview.jpg" name="twitter:image"/>
 <link href="/images/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/images/favicon.png" rel="apple-touch-icon" sizes="180x180"/>
 <style>
-    :root {
-      --navy: #040B15;
-      --navy-light: #0A1422;
-      --navy-soft: #101D2D;
-      --gold: #D6B878;
-      --gold-light: #F0DDA7;
-      --white: #FFFFFF;
-      --muted: #AAB4C2;
-      --border: rgba(255, 255, 255, 0.14);
-      --glass: rgba(4, 11, 21, 0.72);
-      --radius: 28px;
-      --radius-sm: 16px;
-      --transition: 300ms ease;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-    body {
-      background: var(--navy);
-      color: var(--white);
-      font-family: -apple-system, BlinkMacSystemFont, system-ui, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    body.modal-open { overflow: hidden; }
-    a { color: inherit; text-decoration: none; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button, input, textarea, select { font: inherit; }
-    button { cursor: pointer; }
-    img { display: block; max-width: 100%; }
-    .container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
-    .section { padding: 110px 0; position: relative; }
-    .section-heading { max-width: 700px; margin-bottom: 50px; }
-    .eyebrow {
-      color: var(--gold);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      margin-bottom: 15px;
-    }
-    h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.12; }
-    h1 { font-size: clamp(3rem, 8vw, 7.5rem); }
-    h2 { font-size: clamp(2.3rem, 5vw, 4.5rem); }
-    h3 { font-size: 1.5rem; }
-    p { color: var(--muted); }
-    .section-heading p { margin-top: 20px; max-width: 600px; font-size: 1.05rem; }
-    .gold-text { color: var(--gold); }
-    .button-row { display: flex; flex-wrap: wrap; gap: 14px; }
-    .button {
-      min-height: 54px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 0 28px;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
-    }
-    .button:hover { transform: translateY(-3px); }
-    .button-primary { background: var(--gold); color: var(--navy); }
-    .button-primary:hover { background: var(--gold-light); }
-    .button-outline { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.4); }
-    .button-outline:hover { border-color: var(--gold); color: var(--gold); }
-    .button-small { min-height: 42px; padding: 0 18px; font-size: 0.7rem; }
-    .site-header {
-      position: fixed;
-      z-index: 100;
-      top: 0; left: 0; width: 100%;
-      border-bottom: 1px solid transparent;
-      background: transparent;
-      transition: background var(--transition), border-color var(--transition), backdrop-filter var(--transition);
-    }
-    .site-header.scrolled { background: rgba(4, 11, 21, 0.9); backdrop-filter: blur(18px); }
-    .header-inner { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
-    .brand-logo { width: 46px; height: 46px; object-fit: contain; }
-    .brand-name { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.035em; white-space: nowrap; }
-    .brand-name span { color: var(--gold); }
-    .main-navigation { display: flex; align-items: center; gap: 28px; }
-    .main-navigation a {
-      color: var(--muted); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
-      transition: color var(--transition);
-    }
-    .main-navigation a:hover { color: var(--gold); }
-    .menu-toggle {
-      display: none; width: 45px; height: 45px; align-items: center; justify-content: center;
-      flex-direction: column; gap: 5px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: transparent;
-    }
-    .menu-toggle span { width: 20px; height: 1px; background: var(--gold); }
-    .site-intro {
-      position: fixed; z-index: 200; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: var(--navy); transition: opacity 900ms ease, visibility 900ms ease;
-    }
-    .site-intro.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .intro-brand {
-      display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 24px;
-      text-align: center; animation: introReveal 1200ms ease both;
-    }
-    .intro-logo { width: 120px; height: 120px; object-fit: contain; }
-    .intro-name { color: var(--white); font-size: clamp(2rem, 5vw, 4rem); font-weight: 500; letter-spacing: -0.05em; }
-    .intro-name span { color: var(--gold); }
-    @keyframes introReveal {
-      from { opacity: 0; transform: translateY(20px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .hero {
-      min-height: 100svh; position: relative; display: flex; align-items: center; justify-content: center;
-      isolation: isolate; overflow: hidden;
-    }
-    .hero-video {
-      position: absolute; z-index: -3; inset: 0; width: 100%; height: 100%; overflow: hidden;
-      background: linear-gradient(135deg, rgba(4, 11, 21, 0.96), rgba(4, 11, 21, 0.62)),
-        url("/images/hero-fallback.jpg") center / cover;
-    }
-    .hero-video video {
-      position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; min-width: 100%; min-height: 100%;
-      transform: translate(-50%, -50%) scale(1.12); border: 0; opacity: 0.65; object-fit: cover;
-      filter: blur(2px); pointer-events: none;
-    }
-    .hero-overlay {
-      position: absolute; z-index: -2; inset: 0;
-      background:
-        linear-gradient(90deg, rgba(4, 11, 21, 0.96) 0%, rgba(4, 11, 21, 0.64) 50%, rgba(4, 11, 21, 0.82) 100%),
-        linear-gradient(0deg, rgba(4, 11, 21, 0.9), transparent 50%, rgba(4, 11, 21, 0.4));
-    }
-    .hero-content { width: min(900px, 100%); padding: 150px 0 100px; text-align: center; }
-    .hero-content .eyebrow { opacity: 0; animation: heroFade 900ms 1800ms ease forwards; }
-    .hero-title { max-width: 900px; margin: 0 auto; opacity: 0; animation: heroFade 900ms 1950ms ease forwards; }
-    .hero-buttons { justify-content: center; margin-top: 38px; opacity: 0; animation: heroFade 900ms 2250ms ease forwards; }
-    @keyframes heroFade {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .hero::after {
-      content: ""; position: absolute; z-index: -1; right: 0; bottom: 0; left: 0; height: 240px;
-      background: linear-gradient(to bottom, rgba(4, 11, 21, 0), var(--navy)); pointer-events: none;
-    }
-    .section-dark { background: var(--navy); }
-    .section-soft { background: var(--navy-light); }
-    .login-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .service-card.is-locked { opacity: 0.48; }
-    .service-card.is-locked .service-action { cursor: not-allowed; opacity: 0.85; }
-    .service-card {
-      display: flex; flex-direction: column; min-height: 290px; padding: 32px;
-      border: 1px solid var(--border); border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.025);
-      transition: border-color var(--transition), transform var(--transition), background var(--transition);
-    }
-    .service-card:hover { transform: translateY(-5px); }
-    .service-number { color: var(--gold); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; }
-    .service-card h3 { margin-top: 55px; }
-    .service-card p { margin-top: 15px; font-size: 0.92rem; }
-    .service-action {
-      margin-top: auto; padding-top: 25px; color: var(--gold); border: 0; background: transparent;
-      font-size: 0.7rem; font-weight: 700; text-align: left; letter-spacing: 0.1em; text-transform: uppercase;
-    }
-    .contact-layout {
-      display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 1fr);
-      gap: 100px; align-items: start;
-    }
-    .contact-details { display: grid; gap: 12px; }
-    .contact-item {
-      display: flex; flex-direction: column; padding: 25px;
-      border: 1px solid var(--border); border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.025);
-      transition: border-color var(--transition), background var(--transition), transform var(--transition);
-    }
-    .contact-item:hover { transform: translateX(4px); }
-    .contact-label { color: var(--gold); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
-    .contact-item strong { margin-top: 8px; color: var(--white); font-size: 1.02rem; font-weight: 500; }
-    .contact-action { margin-top: 9px; color: var(--muted); font-size: 0.7rem; }
-    .footer-socials {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 18px;
-    }
-    .footer-socials a {
-      width: 42px;
-      height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      transition: color var(--transition), transform var(--transition);
-    }
-    .footer-socials a:hover {
-      color: var(--gold-light);
-      transform: translateY(-2px);
-    }
-    .footer-socials a svg { width: 20px; height: 20px; }
-    .header-inner { justify-content: space-between; }
-    .site-footer { padding: 70px 0 28px; background: #02070E; }
-    .footer-main { display: flex; justify-content: space-between; gap: 48px; padding-bottom: 50px; flex-wrap: wrap; }
-    .footer-nav {
-      display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 32px 40px;
-    }
-    .footer-heading {
-      display: block; margin-bottom: 14px; color: var(--gold); font-size: 0.64rem;
-      font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    }
-    .footer-nav a, .footer-nav button {
-      display: block; width: fit-content; margin-bottom: 11px; padding: 0; border: 0;
-      background: transparent; color: var(--muted); font-size: 0.8rem; text-align: left;
-      transition: color var(--transition);
-    }
-    .footer-nav a:hover, .footer-nav button:hover { color: var(--white); }
-    .footer-bottom {
-      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px;
-      padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07);
-      color: var(--muted); font-size: 0.72rem;
-      text-align: center;
-    }
-    .footer-bottom p {
-      width: 100%;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.72rem;
-    }
-    .modal {
-      position: fixed; z-index: 300; inset: 0; display: flex; align-items: center; justify-content: center;
-      padding: 25px; opacity: 0; visibility: hidden; pointer-events: none;
-      transition: opacity 300ms ease, visibility 300ms ease;
-    }
-    .modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
-    .modal-backdrop {
-      position: absolute; inset: 0; background: rgba(2, 6, 12, 0.6);
-      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    }
-    .modal-panel {
-      position: relative; z-index: 1; width: min(680px, 100%);
-      max-height: min(850px, calc(100svh - 50px)); overflow-y: auto; padding: 45px;
-      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius);
-      background: rgba(10, 20, 34, 0.88);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      backdrop-filter: blur(18px) saturate(140%);
-      transform: translateY(20px) scale(0.98); transition: transform 350ms ease;
-    }
-    .modal.open .modal-panel { transform: translateY(0) scale(1); }
-    .modal-close {
-      position: absolute; top: 18px; right: 18px; width: 42px; height: 42px;
-      display: flex; align-items: center; justify-content: center; padding: 0;
-      border: 1px solid var(--border); border-radius: 50%; background: transparent;
-      color: var(--muted); font-size: 1.55rem; font-weight: 300; line-height: 1;
-      transition: color var(--transition), border-color var(--transition), background var(--transition);
-    }
-    .modal-close:hover { border-color: var(--gold); background: rgba(214, 184, 120, 0.06); color: var(--gold); }
-    .modal-panel h2 { max-width: 560px; margin-top: 8px; font-size: clamp(2.3rem, 5vw, 4rem); }
-    .modal-intro { margin-top: 22px; color: var(--white); font-size: 0.98rem; line-height: 1.75; }
-    .legal-modal h3 { margin-top: 35px; color: var(--white); font-size: 1.02rem; font-weight: 600; }
-    .legal-modal h3 + p { margin-top: 10px; }
-    .legal-modal p { color: var(--muted); font-size: 0.84rem; line-height: 1.8; }
-    .legal-modal p + p { margin-top: 12px; }
-    .legal-modal .modal-intro { color: var(--white); }
-    .legal-modal a { color: var(--gold); }
-    .legal-modal ul { margin: 10px 0 0 20px; }
-    .legal-modal li { color: var(--muted); font-size: 0.84rem; line-height: 1.8; }
-    .legal-modal .legal-updated { margin-top: 10px; font-size: 0.72rem; letter-spacing: 0.04em; }
-    .login-modal { width: min(520px, 100%); }
-    .login-modal h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
-    .login-form { display: grid; gap: 18px; margin-top: 32px; }
-    .login-field { display: grid; gap: 8px; }
-    .login-field span { color: var(--muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-    .login-field input {
-      width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid var(--border);
-      border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.04); color: var(--white);
-      transition: border-color var(--transition), background var(--transition);
-    }
-    .login-field input:focus { outline: none; border-color: var(--gold); background: rgba(214, 184, 120, 0.06); }
-    .login-error { color: #F2A0A0; font-size: 0.84rem; line-height: 1.6; }
-    .login-form .button { width: 100%; }
-    .service-card, .contact-item {
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(16, 29, 45, 0.55);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      backdrop-filter: blur(18px) saturate(140%);
-    }
-    .service-card:hover, .contact-item:hover {
-      border-color: rgba(255, 255, 255, 0.2);
-      background: rgba(16, 29, 45, 0.68);
-    }
-    @media (max-width: 900px) {
-      .main-navigation {
-        position: absolute; top: 92px; right: 20px; left: 20px; display: none;
-        flex-direction: column; align-items: stretch; gap: 0; padding: 10px;
-        border: 1px solid var(--border); border-radius: var(--radius); background: rgba(4, 11, 21, 0.98);
-      }
-      .main-navigation.open { display: flex; }
-      .main-navigation a { padding: 14px; }
-      .menu-toggle { display: flex; }
-      .login-grid { grid-template-columns: 1fr; }
-      .contact-layout { grid-template-columns: 1fr; gap: 50px; }
-      .footer-main { flex-direction: column; }
-      .footer-nav { width: 100%; }
-    }
-    @media (max-width: 650px) {
-      .container { width: min(1180px, calc(100% - 48px)); }
-      .section { padding: 80px 0; }
-      .header-inner { min-height: 78px; }
-      .main-navigation { top: 78px; }
-      .brand-name { font-size: 1.05rem; }
-      .brand-logo { width: 40px; height: 40px; }
-      .hero-content { padding: 130px 0 90px; }
-      .button-row.hero-buttons { flex-direction: row; flex-wrap: nowrap; gap: 10px; }
-      .hero-buttons .button {
-        width: auto; flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 12px;
-        font-size: 0.7rem; letter-spacing: 0.06em; white-space: nowrap;
-      }
-      .service-card { min-height: 250px; padding: 28px; }
-      .service-card h3 { margin-top: 35px; }
-      .footer-nav { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-      .modal { padding: 12px; }
-      .modal-panel { max-height: calc(100svh - 24px); padding: 32px 24px; }
-      .modal-panel h2 { font-size: 2.3rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 1ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 1ms !important;
-      }
-      .hero-video video { display: none; }
-    }
-
-    /* Language toggle */
-    .lang-toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 0 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      transition: color var(--transition), border-color var(--transition), background var(--transition);
-      margin-left: auto;
-      flex-shrink: 0;
-    }
-    .lang-toggle:hover {
-      color: var(--gold);
-      border-color: var(--gold);
-      background: rgba(214, 184, 120, 0.06);
-    }
-    .lang-toggle .lang-glyph {
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1;
-      font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
-    }
-    .lang-toggle .lang-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    @media (max-width: 650px) {
-      .lang-toggle .lang-label { display: none; }
-      .lang-toggle { min-width: 42px; padding: 0 10px; }
-    }
-  </style>
+:root{--navy:#040B15;--navy-light:#0A1422;--navy-soft:#101D2D;--gold:#D6B878;--gold-light:#F0DDA7;--white:#FFFFFF;--muted:#AAB4C2;--border:rgba(255,255,255,0.14);--glass:rgba(4,11,21,0.72);--radius:28px;--radius-sm:16px;--transition:300ms ease}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--navy);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,system-ui,"SF Pro Text","SF Pro Display","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.6;overflow-x:hidden}
+body.modal-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+.container{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.section{padding:110px 0;position:relative}
+.section-heading{max-width:700px;margin-bottom:50px}
+.eyebrow{color:var(--gold);font-size:.76rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:15px}
+h1,h2,h3,h4{font-weight:500;letter-spacing:-.035em;line-height:1.12}
+h1{font-size:clamp(3rem,8vw,7.5rem)}
+h2{font-size:clamp(2.3rem,5vw,4.5rem)}
+h3{font-size:1.5rem}
+p{color:var(--muted)}
+.section-heading p{margin-top:20px;max-width:600px;font-size:1.05rem}
+.gold-text{color:var(--gold)}
+.button-row{display:flex;flex-wrap:wrap;gap:14px}
+.button{min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:0 28px;border:1px solid transparent;border-radius:var(--radius-sm);font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:background var(--transition),color var(--transition),border-color var(--transition),transform var(--transition)}
+.button:hover{transform:translateY(-3px)}
+.button-primary{background:var(--gold);color:var(--navy)}
+.button-primary:hover{background:var(--gold-light)}
+.button-outline{background:transparent;color:var(--white);border-color:rgba(255,255,255,.4)}
+.button-outline:hover{border-color:var(--gold);color:var(--gold)}
+.button-small{min-height:42px;padding:0 18px;font-size:.7rem}
+.site-header{position:fixed;z-index:100;top:0;left:0;width:100%;border-bottom:1px solid transparent;background:transparent;transition:background var(--transition),border-color var(--transition),backdrop-filter var(--transition)}
+.site-header.scrolled{background:rgba(4,11,21,.9);backdrop-filter:blur(18px)}
+.header-inner{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:12px;min-width:0}
+.brand-logo{width:46px;height:46px;object-fit:contain}
+.brand-name{font-size:1.3rem;font-weight:600;letter-spacing:-.035em;white-space:nowrap}
+.brand-name span{color:var(--gold)}
+.header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.header-btn,.lang-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;color:var(--muted);font-size:.78rem;font-weight:600;letter-spacing:.04em;transition:color var(--transition),border-color var(--transition),background var(--transition);flex-shrink:0}
+.header-btn:hover,.lang-toggle:hover{color:var(--gold);border-color:var(--gold);background:rgba(214,184,120,.06)}
+.header-btn svg{width:16px;height:16px}
+.header-btn .count{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:var(--navy);font-size:.66rem;font-weight:700;line-height:18px;text-align:center}
+.header-btn .count[hidden]{display:none}
+.header-btn.solid{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.header-btn.solid:hover{background:var(--gold-light);color:var(--navy)}
+.lang-toggle .lang-glyph{font-size:1.05rem;font-weight:700;line-height:1;font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}
+.lang-toggle .lang-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.site-intro{position:fixed;z-index:200;inset:0;display:flex;align-items:center;justify-content:center;background:var(--navy);transition:opacity 900ms ease,visibility 900ms ease}
+.site-intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-brand{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;text-align:center;animation:introReveal 1200ms ease both}
+.intro-logo{width:120px;height:120px;object-fit:contain}
+.intro-name{color:var(--white);font-size:clamp(2rem,5vw,4rem);font-weight:500;letter-spacing:-.05em}
+.intro-name span{color:var(--gold)}
+@keyframes introReveal{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden}
+.hero-video{position:absolute;z-index:-3;inset:0;width:100%;height:100%;overflow:hidden;background:linear-gradient(135deg,rgba(4,11,21,.96),rgba(4,11,21,.62)),url("/images/hero-fallback.jpg") center/cover}
+.hero-video video{position:absolute;top:50%;left:50%;width:100%;height:100%;min-width:100%;min-height:100%;transform:translate(-50%,-50%) scale(1.12);border:0;opacity:.65;object-fit:cover;filter:blur(2px);pointer-events:none}
+.hero-overlay{position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,rgba(4,11,21,.96) 0%,rgba(4,11,21,.64) 50%,rgba(4,11,21,.82) 100%),linear-gradient(0deg,rgba(4,11,21,.9),transparent 50%,rgba(4,11,21,.4))}
+.hero-content{width:min(960px,100%);padding:150px 0 100px;text-align:center}
+.hero-content .eyebrow{opacity:0;animation:heroFade 900ms 1800ms ease forwards}
+.hero-title{max-width:900px;margin:0 auto;font-size:clamp(2.8rem,7vw,5.5rem);opacity:0;animation:heroFade 900ms 1950ms ease forwards}
+.hero-search{margin-top:38px;opacity:0;animation:heroFade 900ms 2250ms ease forwards}
+@keyframes heroFade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero::after{content:"";position:absolute;z-index:-1;right:0;bottom:0;left:0;height:240px;background:linear-gradient(to bottom,rgba(4,11,21,0),var(--navy));pointer-events:none}
+.search-panel{padding:14px;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);background:rgba(16,29,45,.55);box-shadow:0 16px 40px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.search-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}
+.search-tabs::-webkit-scrollbar{display:none}
+.search-tab{flex:1 0 auto;min-height:42px;padding:0 20px;border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:color var(--transition),background var(--transition),border-color var(--transition)}
+.search-tab:hover{color:var(--white)}
+.search-tab.active,.search-form .button-primary{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.28);color:var(--white);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.search-form .button-primary{background:linear-gradient(180deg,rgba(214,184,120,.34),rgba(214,184,120,.14));border-color:rgba(240,221,167,.4);transition:background var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.search-form .button-primary:hover{transform:none;background:linear-gradient(180deg,rgba(214,184,120,.46),rgba(214,184,120,.2));border-color:rgba(240,221,167,.6)}
+.search-tab:not(.active):hover{background:rgba(255,255,255,.06)}
+.search-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:0 6px 6px;align-items:end}
+.search-field{display:grid;gap:8px;min-width:0}
+.search-field.wide{grid-column:span 2}
+.search-field span{color:var(--muted);font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.search-field input,.search-field select{width:100%;min-height:52px;padding:0 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:rgba(255,255,255,.04);color:var(--white);transition:border-color var(--transition),background var(--transition)}
+.search-field select option{background:var(--navy-light);color:var(--white)}
+.search-field input::placeholder{color:rgba(170,180,194,.7)}
+.search-field input:focus,.search-field select:focus{outline:none;border-color:var(--gold);background:rgba(214,184,120,.06)}
+.search-form .button{width:100%}
+.dev-notice{display:flex;align-items:flex-start;justify-content:center;gap:10px;max-width:720px;margin:22px auto 0;color:var(--muted);font-size:.8rem;text-align:left;opacity:0;animation:heroFade 900ms 2500ms ease forwards}
+.dev-notice b{flex-shrink:0;padding:2px 10px;border:1px solid var(--gold);border-radius:20px;color:var(--gold);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+.section-dark{background:var(--navy)}
+.section-soft{background:var(--navy-light)}
+.head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.listing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.listing-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--radius);transition:transform var(--transition),border-color var(--transition),background var(--transition)}
+.listing-card:hover{transform:translateY(-5px)}
+.listing-img{aspect-ratio:4/3;background:var(--navy-soft) center/cover no-repeat}
+.listing-body{padding:22px 24px 26px}
+.listing-tag{color:var(--gold);font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.listing-body h3{margin-top:8px;font-size:1.2rem}
+.listing-body p{margin-top:6px;font-size:.88rem}
+.listing-price{margin-top:12px;color:var(--white);font-size:1.05rem;font-weight:500}
+.listing-meta{margin-top:6px;color:var(--muted);font-size:.8rem}
+.heart{position:absolute;top:14px;right:14px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(4,11,21,.6);color:var(--white);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:color var(--transition),border-color var(--transition),transform var(--transition)}
+.heart:hover{color:var(--gold);border-color:var(--gold);transform:scale(1.06)}
+.heart svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7}
+.heart.on{color:var(--gold);border-color:var(--gold)}
+.heart.on svg{fill:currentColor}
+.empty-state{padding:60px 32px;text-align:center;border:1px dashed rgba(255,255,255,.18);border-radius:var(--radius);background:rgba(255,255,255,.02)}
+.empty-state h3{color:var(--white);font-size:1.3rem}
+.empty-state p{max-width:460px;margin:12px auto 0;font-size:.92rem}
+.login-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card{display:flex;flex-direction:column;min-height:290px;padding:32px;border-radius:var(--radius);transition:border-color var(--transition),transform var(--transition),background var(--transition)}
+.service-card:hover{transform:translateY(-5px)}
+.service-number{color:var(--gold);font-size:.75rem;font-weight:700;letter-spacing:.12em}
+.service-card h3{margin-top:55px}
+.service-card p{margin-top:15px;font-size:.92rem}
+.contact-layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(320px,1fr);gap:100px;align-items:start}
+.contact-details{display:grid;gap:12px}
+.contact-item{display:flex;flex-direction:column;padding:25px;border-radius:var(--radius);transition:border-color var(--transition),background var(--transition),transform var(--transition)}
+.contact-item:hover{transform:translateX(4px)}
+.contact-label{color:var(--gold);font-size:.64rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.contact-item strong{margin-top:8px;color:var(--white);font-size:1.02rem;font-weight:500}
+.contact-action{margin-top:9px;color:var(--muted);font-size:.7rem}
+.service-card,.contact-item,.listing-card{border:1px solid rgba(255,255,255,.12);background:rgba(16,29,45,.55);box-shadow:0 16px 40px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.service-card:hover,.contact-item:hover,.listing-card:hover{border-color:rgba(255,255,255,.2);background:rgba(16,29,45,.68)}
+.footer-socials{display:flex;align-items:center;gap:14px;margin-top:18px}
+.footer-socials a{width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:var(--gold);transition:color var(--transition),transform var(--transition)}
+.footer-socials a:hover{color:var(--gold-light);transform:translateY(-2px)}
+.footer-socials a svg{width:20px;height:20px}
+.site-footer{padding:70px 0 28px;background:#02070E}
+.footer-main{display:flex;justify-content:space-between;gap:48px;padding-bottom:50px;flex-wrap:wrap}
+.footer-nav{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:32px 40px}
+.footer-heading{display:block;margin-bottom:14px;color:var(--gold);font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.footer-nav a,.footer-nav button{display:block;width:fit-content;margin-bottom:11px;padding:0;border:0;background:transparent;color:var(--muted);font-size:.8rem;text-align:left;transition:color var(--transition)}
+.footer-nav a:hover,.footer-nav button:hover{color:var(--white)}
+.footer-bottom{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);color:var(--muted);font-size:.72rem;text-align:center}
+.footer-bottom p{width:100%;text-align:center;color:var(--muted);font-size:.72rem}
+.modal{position:fixed;z-index:300;inset:0;display:flex;align-items:center;justify-content:center;padding:25px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 300ms ease,visibility 300ms ease}
+.modal.open{opacity:1;visibility:visible;pointer-events:auto}
+.modal-backdrop{position:absolute;inset:0;background:rgba(2,6,12,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.modal-panel{position:relative;z-index:1;width:min(680px,100%);max-height:min(850px,calc(100svh - 50px));overflow-y:auto;padding:45px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);background:rgba(10,20,34,.88);box-shadow:0 24px 64px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);transform:translateY(20px) scale(.98);transition:transform 350ms ease}
+.modal.open .modal-panel{transform:translateY(0) scale(1)}
+.modal-close{position:absolute;top:18px;right:18px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--border);border-radius:50%;background:transparent;color:var(--muted);font-size:1.55rem;font-weight:300;line-height:1;transition:color var(--transition),border-color var(--transition),background var(--transition)}
+.modal-close:hover{border-color:var(--gold);background:rgba(214,184,120,.06);color:var(--gold)}
+.modal-panel h2{max-width:560px;margin-top:8px;font-size:clamp(2.3rem,5vw,4rem)}
+.modal-intro{margin-top:22px;color:var(--white);font-size:.98rem;line-height:1.75}
+.legal-modal h3{margin-top:35px;color:var(--white);font-size:1.02rem;font-weight:600}
+.legal-modal h3+p{margin-top:10px}
+.legal-modal p{color:var(--muted);font-size:.84rem;line-height:1.8}
+.legal-modal p+p{margin-top:12px}
+.legal-modal .modal-intro{color:var(--white)}
+.legal-modal a{color:var(--gold)}
+.legal-modal ul{margin:10px 0 0 20px}
+.legal-modal li{color:var(--muted);font-size:.84rem;line-height:1.8}
+.legal-modal .legal-updated{margin-top:10px;font-size:.72rem;letter-spacing:.04em}
+.login-modal{width:min(520px,100%)}
+.login-modal h2{font-size:clamp(2.1rem,5vw,3.2rem)}
+.login-form{display:grid;gap:18px;margin-top:32px}
+.login-field{display:grid;gap:8px}
+.login-field span{color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.login-field input{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--border);border-radius:var(--radius-sm);background:rgba(255,255,255,.04);color:var(--white);transition:border-color var(--transition),background var(--transition)}
+.login-field input:focus{outline:none;border-color:var(--gold);background:rgba(214,184,120,.06)}
+.login-error{color:#F2A0A0;font-size:.84rem;line-height:1.6}
+.login-form .button,.login-modal>.button{width:100%}
+.modal-switch{margin-top:20px;font-size:.84rem;text-align:center}
+.modal-switch button{padding:0;border:0;background:transparent;color:var(--gold);font-weight:600}
+.watch-list{display:grid;gap:14px;margin-top:28px}
+.watch-list .listing-card{flex-direction:row;align-items:stretch;border-radius:var(--radius-sm)}
+.watch-list .listing-img{width:120px;aspect-ratio:auto;flex-shrink:0}
+.watch-list .listing-body{padding:16px 56px 16px 18px}
+.watch-list .heart{top:10px;right:10px;width:36px;height:36px}
+@media(max-width:900px){.login-grid,.listing-grid{grid-template-columns:1fr 1fr}.contact-layout{grid-template-columns:1fr;gap:50px}.footer-main{flex-direction:column}.footer-nav{width:100%}}
+@media(max-width:650px){.container{width:min(1180px,calc(100% - 48px))}.section{padding:80px 0}.header-inner{min-height:78px}.brand-name{font-size:1.05rem}.brand-logo{width:40px;height:40px}.hero-content{padding:130px 0 90px}.login-grid,.listing-grid{grid-template-columns:1fr}.service-card{min-height:250px;padding:28px}.service-card h3{margin-top:35px}.footer-nav{grid-template-columns:1fr 1fr;gap:28px 20px}.modal{padding:12px}.modal-panel{max-height:calc(100svh - 24px);padding:32px 24px}.modal-panel h2{font-size:2.3rem}.lang-toggle .lang-label,.header-btn .btn-label,.brand-name{display:none}.lang-toggle,.header-btn{min-width:42px;padding:0 10px}.header-btn.solid .btn-label{display:inline}.search-field.wide{grid-column:auto}.search-panel{padding:10px}.dev-notice{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}.hero-video video{display:none}}
+</style>
 </head>
 <body>
 <div class="site-intro" id="siteIntro" aria-hidden="false">
@@ -408,10 +203,15 @@
 <img alt="Dream Property logo" class="brand-logo" src="/dream-property-logo.svg"/>
 <div class="brand-name">Dream <span>Property</span></div>
 </a>
+<div class="header-actions">
+<button type="button" class="header-btn" data-modal="watchlist" aria-label="Watchlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="btn-label" data-i18n="nav.watchlist">Watchlist</span><span class="count" id="watchCount" hidden>0</span></button>
+<button type="button" class="header-btn" data-modal="login"><span class="btn-label" data-i18n="nav.login">Login</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="display:none"></svg></button>
+<button type="button" class="header-btn solid" data-modal="signup"><span class="btn-label" data-i18n="nav.signup">Sign Up</span></button>
 <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to Chinese" title="中文 / Chinese">
   <span class="lang-glyph" id="langGlyph">中</span>
   <span class="lang-label" id="langLabel">中文</span>
 </button>
+</div>
 </div>
 </header>
 <main>
@@ -423,56 +223,41 @@
 </div>
 <div aria-hidden="true" class="hero-overlay"></div>
 <div class="container hero-content">
-<div class="eyebrow" data-i18n="hero.eyebrow">Real Estate Services</div>
-<h1 class="hero-title">
-          Dream <span class="gold-text">Property</span>
-</h1>
-<div class="button-row hero-buttons">
-<a class="button button-primary" href="mailto:info@dreamproperty.co.nz" data-i18n="hero.getInTouch">Get In Touch</a>
-<a class="button button-outline" href="#login" data-i18n="hero.login">Login</a>
+<div class="eyebrow" data-i18n="hero.eyebrow">Property Marketplace</div>
+<h1 class="hero-title">Dream <span class="gold-text">Property</span></h1>
+<div class="hero-search">
+<div class="search-panel">
+<div class="search-tabs" id="searchTabs" role="tablist"></div>
+<form class="search-form" id="searchForm" novalidate></form>
 </div>
+</div>
+<div class="dev-notice"><b data-i18n="hero.badge">Early Access</b><span data-i18n="hero.notice">Dream Property is still in development. Only a few selected agencies and participants can list properties during these early days.</span></div>
 </div>
 </section>
-<section class="section section-dark" id="login">
+
+<section class="section section-dark" id="suggested">
 <div class="container">
 <div class="section-heading">
-<div class="eyebrow" data-i18n="login.eyebrow">Login</div>
-<h2><span data-i18n="login.welcome">Welcome</span> <span class="gold-text" data-i18n="login.back">back</span></h2>
-<p>
-            <span data-i18n="login.desc">Choose the portal that suits you. Tenants and owners can sign in today. Partner access for other property management companies is coming soon.</span>
-          </p>
+<div class="eyebrow" id="listEyebrow" data-i18n="sug.eyebrow">Suggested</div>
+<div class="head-row"><h2 id="listTitle"><span data-i18n="sug.title1">Suggested</span> <span class="gold-text" data-i18n="sug.title2">properties</span></h2>
+<button type="button" class="button button-outline button-small" id="clearSearch" hidden data-i18n="sug.clear">Clear search</button></div>
 </div>
-<div class="login-grid">
-<article class="service-card">
-<div class="service-number"> </div>
-<h3 data-i18n="login.tenantTitle">Tenant Login</h3>
-<p><span data-i18n="login.tenantDesc">Sign in to your account as a residential, commercial, or industrial tenant.</span></p>
-<button class="service-action" data-modal="tenant-login" type="button"><span data-i18n="login.tenantBtn">Tenant Login →</span></button>
-</article>
-<article class="service-card">
-<div class="service-number"> </div>
-<h3 data-i18n="login.ownerTitle">Owner Login</h3>
-<p><span data-i18n="login.ownerDesc">Sign in to your account as a residential, commercial, or industrial property owner.</span></p>
-<button class="service-action" data-modal="landlord-login" type="button"><span data-i18n="login.ownerBtn">Owner Login →</span></button>
-</article>
-<article aria-disabled="true" class="service-card is-locked">
-<div class="service-number"> </div>
-<h3 data-i18n="login.partnerTitle">Partner Login</h3>
-<p><span data-i18n="login.partnerDesc">For property management and real estate companies that will use the Dream Property app. Coming soon.</span></p>
-<button aria-disabled="true" class="service-action" disabled="" type="button"><span data-i18n="login.comingSoon">Coming Soon</span></button>
-</article>
+<div class="listing-grid" id="listingGrid"></div>
+<div class="empty-state" id="emptyState" hidden>
+<h3 id="emptyTitle" data-i18n="sug.empty">Currently no available properties</h3>
+<p id="emptyText" data-i18n="sug.emptyText">Listings from our early access agencies will appear here. Check back soon.</p>
 </div>
 </div>
 </section>
+
+
 <section class="section section-dark" id="contact">
 <div class="container">
 <div class="contact-layout">
 <div class="section-heading">
 <div class="eyebrow" data-i18n="contact.eyebrow">Get In Touch</div>
-<h2><span data-i18n="contact.ready">Ready to</span> <span class="gold-text" data-i18n="contact.nightmare">leave your property nightmare behind</span><span data-i18n="contact.q">?</span></h2>
-<p>
-              <span data-i18n="contact.desc">Experience property management the way it should be. Dream Property is here to make your real estate experience more efficient, stress-free, and more professional. Let us start the conversation today.</span>
-            </p>
+<h2><span data-i18n="contact.ready">Want to</span> <span class="gold-text" data-i18n="contact.nightmare">list with Dream Property</span><span data-i18n="contact.q">?</span></h2>
+<p><span data-i18n="contact.desc">Access is currently limited to a small group of selected agencies while we build and test the platform. Email us to discuss using Dream Property.</span></p>
 </div>
 <div class="contact-details">
 <a class="contact-item" href="mailto:info@dreamproperty.co.nz">
@@ -491,7 +276,7 @@
 <div class="footer-brand">
 <a aria-label="Dream Property home" class="brand" href="/">
 <img alt="Dream Property logo" class="brand-logo" src="/dream-property-logo.svg"/>
-<div class="brand-name">Dream <span>Property</span></div>
+<div class="brand-name" style="display:block">Dream <span>Property</span></div>
 </a>
 <div aria-label="Social media" class="footer-socials">
 <a aria-label="Dream Property Facebook" href="https://facebook.com/DreamPropertyNZ" rel="noopener noreferrer" target="_blank">
@@ -511,19 +296,19 @@
 <div class="footer-nav">
 <div>
 <span class="footer-heading" data-i18n="footer.listings">Listings</span>
-<a href="/listings/sale" data-i18n="footer.forSale">For Sale</a>
-<a href="/listings/rent" data-i18n="footer.forRent">For Rent</a>
-<a href="/listings" data-i18n="footer.search">Search Listings</a>
+<button type="button" data-tab="rent" data-i18n="tab.rent">For Rent</button>
+<button type="button" data-tab="sale" data-i18n="tab.sale">For Sale</button>
+<button type="button" data-tab="lease" data-i18n="tab.lease">For Lease</button>
+<button type="button" data-tab="flat" data-i18n="tab.flat">Flatmates</button>
 </div>
 <div>
 <span class="footer-heading" data-i18n="footer.company">Company</span>
-<a href="/about" data-i18n="footer.about">About Us</a>
 <a href="#contact" data-i18n="footer.contact">Contact</a>
 </div>
 <div>
 <span class="footer-heading" data-i18n="footer.access">Access</span>
-<button data-modal="tenant-login" type="button" data-i18n="footer.tenantLogin">Tenant Login</button>
-<button data-modal="landlord-login" type="button" data-i18n="footer.ownerLogin">Owner Login</button>
+<button data-modal="login" type="button" data-i18n="nav.login">Login</button>
+<button data-modal="signup" type="button" data-i18n="nav.signup">Sign Up</button>
 <button data-modal="privacy" type="button" data-i18n="footer.privacy">Privacy Policy</button>
 <button data-modal="terms" type="button" data-i18n="footer.terms">Terms &amp; Conditions</button>
 </div>
@@ -534,13 +319,14 @@
 </div>
 </div>
 </footer>
-<!-- Tenant login -->
-<div aria-hidden="true" aria-labelledby="tenantLoginTitle" aria-modal="true" class="modal" id="modal-tenant-login" role="dialog">
+
+<!-- Login (placeholder) -->
+<div aria-hidden="true" aria-labelledby="loginTitle" aria-modal="true" class="modal" id="modal-login" role="dialog">
 <div class="modal-backdrop" data-close-modal=""></div>
 <div class="modal-panel login-modal">
 <button aria-label="Close modal" class="modal-close" data-close-modal="" type="button">×</button>
-<div class="eyebrow">Tenants</div>
-<h2 id="tenantLoginTitle" data-i18n="modal.tenantTitle">Tenant Login</h2>
+<div class="eyebrow" data-i18n="modal.welcome">Welcome back</div>
+<h2 id="loginTitle" data-i18n="nav.login">Login</h2>
 <form class="login-form" data-login-form="" novalidate="">
 <label class="login-field"><span data-i18n="modal.username">Username</span>
 <input autocapitalize="none" autocomplete="username" name="username" spellcheck="false" type="text"/>
@@ -549,29 +335,38 @@
 <input autocomplete="current-password" name="password" type="password"/>
 </label>
 <p class="login-error" hidden="" role="alert">Incorrect Username / Password. Please Try Again.</p>
-<button class="button button-primary" type="submit" data-i18n="modal.loginBtn">Login</button>
+<button class="button button-primary" type="submit" data-i18n="nav.login">Login</button>
 </form>
+<p class="modal-switch"><span data-i18n="modal.noAccount">Don’t have an account?</span> <button type="button" data-switch="signup" data-i18n="nav.signup">Sign Up</button></p>
 </div>
 </div>
-<!-- Owner login -->
-<div aria-hidden="true" aria-labelledby="landlordLoginTitle" aria-modal="true" class="modal" id="modal-landlord-login" role="dialog">
+
+<!-- Sign up (unavailable) -->
+<div aria-hidden="true" aria-labelledby="signupTitle" aria-modal="true" class="modal" id="modal-signup" role="dialog">
 <div class="modal-backdrop" data-close-modal=""></div>
 <div class="modal-panel login-modal">
 <button aria-label="Close modal" class="modal-close" data-close-modal="" type="button">×</button>
-<div class="eyebrow">Owners</div>
-<h2 id="landlordLoginTitle" data-i18n="modal.ownerTitle">Owner Login</h2>
-<form class="login-form" data-login-form="" novalidate="">
-<label class="login-field"><span>Username</span>
-<input autocapitalize="none" autocomplete="username" name="username" spellcheck="false" type="text"/>
-</label>
-<label class="login-field"><span>Password</span>
-<input autocomplete="current-password" name="password" type="password"/>
-</label>
-<p class="login-error" hidden="" role="alert">Incorrect Username / Password. Please Try Again.</p>
-<button class="button button-primary" type="submit">Login</button>
-</form>
+<div class="eyebrow" data-i18n="hero.badge">Early Access</div>
+<h2 id="signupTitle" data-i18n="modal.signupTitle">Sign up isn’t available yet</h2>
+<p class="modal-intro" data-i18n="modal.signupText">Dream Property is still in development and is currently open only to a small number of selected agencies and participants. Sign up is not available right now. To discuss using this platform, please contact us.</p>
+<p class="modal-intro"><a class="gold-text" href="mailto:info@dreamproperty.co.nz">info@dreamproperty.co.nz</a></p>
+<div class="login-form"><a class="button button-primary" href="mailto:info@dreamproperty.co.nz" data-i18n="modal.emailUs">Email Us</a></div>
+<p class="modal-switch"><span data-i18n="modal.haveAccount">Already have an account?</span> <button type="button" data-switch="login" data-i18n="nav.login">Login</button></p>
 </div>
 </div>
+
+<!-- Watchlist -->
+<div aria-hidden="true" aria-labelledby="watchTitle" aria-modal="true" class="modal" id="modal-watchlist" role="dialog">
+<div class="modal-backdrop" data-close-modal=""></div>
+<div class="modal-panel">
+<button aria-label="Close modal" class="modal-close" data-close-modal="" type="button">×</button>
+<div class="eyebrow" data-i18n="watch.eyebrow">Saved</div>
+<h2 id="watchTitle" data-i18n="nav.watchlist">Watchlist</h2>
+<div class="watch-list" id="watchList"></div>
+<div class="empty-state" id="watchEmpty" style="margin-top:28px" hidden><h3 data-i18n="watch.empty">Your watchlist is empty</h3><p data-i18n="watch.emptyText">Tap the heart on any property to save it here. Your watchlist is stored on this device.</p></div>
+</div>
+</div>
+
 <!-- Privacy -->
 <div aria-hidden="true" aria-labelledby="privacyTitle" aria-modal="true" class="modal" id="modal-privacy" role="dialog">
 <div class="modal-backdrop" data-close-modal=""></div>
@@ -579,36 +374,36 @@
 <button aria-label="Close Privacy Policy" class="modal-close" data-close-modal="" type="button">×</button>
 <div class="eyebrow">Legal</div>
 <h2 id="privacyTitle" data-i18n="modal.privacyTitle">Privacy Policy</h2>
-<p class="legal-updated">Last updated: 25 October 2026</p>
-<p class="modal-intro">
-        Your privacy matters to us. This policy explains how Dream Property collects, uses, stores, discloses, and protects personal information when you use this website, our property marketplace, our property management services, and our software and app. We handle personal information in line with the Privacy Act 2020 and its Information Privacy Principles. The version shown on this website is the current version.
-      </p>
+<p class="legal-updated">Last updated: 3 December 2026</p>
+<p class="modal-intro">Your privacy matters to us. This policy explains how Dream Property collects, uses, stores, discloses, and protects personal information when you use this website and our online property marketplace. We handle personal information in line with the Privacy Act 2020 and its Information Privacy Principles. The version shown on this website is the current version.</p>
+<h3>Early access and what is currently live</h3>
+<p>The marketplace is in development and is open only to a small number of selected agencies and participants. Accounts, sign-up, and public search results are not yet available. The login and sign-up screens on this website are placeholders: anything you type into them is not sent to us, collected, or stored. This policy also describes how we will handle personal information once accounts and listings go live, and we will update it before we collect any new kinds of personal information.</p>
 <h3>Who we are</h3>
-<p>Dream Property Limited (“Dream Property”, “we”, “us”, and “our”) is a New Zealand company based in Auckland. We operate an online property marketplace where users advertise their own properties, and we provide residential and commercial property management services. We are not a real estate agency. Dream Property is the agency responsible for the personal information described in this policy.</p>
+<p>Dream Property Limited (“Dream Property”, “we”, “us”, and “our”) is a New Zealand company based in Auckland. We operate an online marketplace where users advertise properties for rent, sale, lease, or flatsharing. We are not a real estate agency. Dream Property is the agency (as defined in the Privacy Act 2020) responsible for the personal information described in this policy.</p>
 <h3>What we collect</h3>
-<p>Depending on how you use our website and services, we may collect:</p>
+<p>Depending on how you use the website and our services, we may collect:</p>
 <ul>
-<li>Account details, such as your name, email address, phone number, username, and password (see “Your password is never stored” below).</li>
-<li>Listing information, such as the property address, photos, description, price, availability, and the contact details you choose to publish.</li>
-<li>Property management information, such as owner, tenant, and applicant contact details, tenancy or lease details, rent and bond records, inspection reports, maintenance requests, and related communications. Tenant applications may include employment, income, and reference details that you choose to give us.</li>
-<li>Messages and enquiries you send through the website or to info@dreamproperty.co.nz, and messages between users that pass through our platform.</li>
-<li>Billing and transaction records. Payment card details are handled by our payment providers and are not stored by us.</li>
+<li>Account details, such as your name, email address, phone number, business or agency name, and a securely protected password (once accounts are available).</li>
+<li>Listing information, such as the property address, photos, description, price, availability, and the contact details you choose to publish. Listings are public.</li>
+<li>Messages and enquiries you send through the website or to info@dreamproperty.co.nz, including messages between users that pass through our platform.</li>
+<li>Billing and transaction records, if fees are introduced. Payment card details are handled by our payment providers and are not stored by us.</li>
 <li>Technical information, such as your IP address, device and browser type, pages visited, and the date and time of your visit.</li>
+<li>Information stored in your own browser, such as your language choice and the properties on your watchlist. This stays on your device and is not sent to us.</li>
 </ul>
 <h3>How we collect it</h3>
-<p>We collect personal information directly from you, from your use of the website, and from other users where they provide it as part of a listing, enquiry, or tenancy. With your authorisation, we may also collect it from referees, previous landlords, and identity or reference checking providers. We collect information only by lawful and fair means and only where it is reasonably necessary for our functions.</p>
+<p>We collect personal information directly from you, from your use of the website, and from other users where they provide it as part of a listing or enquiry. We collect it only by lawful and fair means and only where it is reasonably necessary for our functions. Where we collect information about you from someone else (for example, an agency that lists your contact details), we will take reasonable steps to tell you, as required by the Information Privacy Principles.</p>
 <h3>Why we use it</h3>
-<p>We use personal information to run the marketplace and your account, publish and manage listings, pass on enquiries, deliver property management services (such as leasing, rent collection, inspections, and maintenance), verify identities, prevent fraud and misuse, process payments, send service messages, improve our website and software, comply with our legal obligations, resolve disputes, and enforce our terms. Where practical, we use de-identified or aggregated information to improve our software. We do not sell your personal information.</p>
+<p>We use personal information to run the marketplace and your account, publish and manage listings, pass on enquiries, prevent fraud and misuse, moderate content, send service messages, respond to you, improve our website and software, comply with our legal obligations, resolve disputes, and enforce our terms. We do not sell your personal information.</p>
 <h3>Who we share it with</h3>
-<p>We share personal information only where needed for the purposes above. This includes other users (for example, an owner receiving a tenant application, or a contractor receiving access details for a repair), service providers who host our systems or provide email, analytics, payment, verification, and software services, our accountants, insurers, and professional advisers, and public bodies such as Tenancy Services, the Tenancy Tribunal, Inland Revenue, the courts, and the Police where required or permitted by law. We may also share information in connection with a sale or restructure of our business, or with your consent. Our service providers must protect your information and may use it only for our purposes. Information you publish in a listing is public.</p>
+<p>We share personal information only where needed for the purposes above. This includes other users (for example, contact details you publish in a listing, or an enquiry you send to an advertiser), service providers who host our systems or provide email, analytics, security, and software services, our accountants, insurers, and professional advisers, and public bodies such as the courts, the Police, Inland Revenue, and the Office of the Privacy Commissioner where required or permitted by law. We may also share information in connection with a sale or restructure of our business, or with your consent. Our service providers must protect your information and may use it only for our purposes.</p>
 <h3>Overseas storage and disclosure</h3>
 <p>Some of our service providers store or process information outside New Zealand, including in Australia, the United States, and Europe. Before sending personal information overseas, we take reasonable steps to ensure it will be protected by safeguards comparable to those in the Privacy Act 2020, unless you have authorised the disclosure after being told that such protection may not apply.</p>
 <h3>Cookies, analytics, and browser storage</h3>
-<p>We use website analytics to understand how our website performs, and we use your browser’s local storage to remember your language choice. We do not use this information to show third-party advertising. If we add other cookies, analytics, or advertising tools, we will update this policy. You can clear your browser storage or block cookies in your browser settings, although some features may not work as intended.</p>
+<p>We use website analytics to understand how our website performs, and we use your browser’s local storage to remember your language choice and your watchlist. We do not use this information to show third-party advertising. If we add other cookies, analytics, or advertising tools, we will update this policy. You can clear your browser storage or block cookies in your browser settings, although some features may not work as intended.</p>
 <h3>Marketing messages</h3>
-<p>We send marketing messages only with your consent or where the Unsolicited Electronic Messages Act 2007 otherwise permits. Every marketing message includes a way to unsubscribe. Service messages, such as account notices and tenancy communications, are not marketing and may still be sent.</p>
-<h3>Your password is never stored</h3>
-<p>We do not store your password in a readable form. Dream Property will never ask you for your password by email, phone, text message, or social media. We use reasonable security safeguards to protect personal information from loss, misuse, and unauthorised access, but no system is completely secure. If you think your account has been compromised, contact us immediately.</p>
+<p>We send marketing messages only with your consent or where the Unsolicited Electronic Messages Act 2007 otherwise permits. Every marketing message includes a way to unsubscribe. Service messages, such as account notices, are not marketing and may still be sent.</p>
+<h3>Security</h3>
+<p>We use reasonable security safeguards to protect personal information from loss, misuse, and unauthorised access. Passwords will be stored only in protected (hashed) form, and Dream Property will never ask you for your password by email, phone, text message, or social media. No system is completely secure. If you think your account has been compromised, contact us immediately.</p>
 <h3>How long we keep information</h3>
 <p>We keep personal information only for as long as we need it for the purposes above or as the law requires, for example seven years for tax and financial records. When it is no longer needed, we delete it or de-identify it.</p>
 <h3>Access and correction</h3>
@@ -625,6 +420,7 @@
 <p>For privacy enquiries, access or correction requests, or complaints, contact our privacy officer at <a href="mailto:info@dreamproperty.co.nz">info@dreamproperty.co.nz</a>. If we have not resolved your concern, you may complain to the Office of the Privacy Commissioner at privacy.org.nz or on 0800 803 909.</p>
 </div>
 </div>
+
 <!-- Terms -->
 <div aria-hidden="true" aria-labelledby="termsTitle" aria-modal="true" class="modal" id="modal-terms" role="dialog">
 <div class="modal-backdrop" data-close-modal=""></div>
@@ -632,33 +428,32 @@
 <button aria-label="Close Terms and Conditions" class="modal-close" data-close-modal="" type="button">×</button>
 <div class="eyebrow">Legal</div>
 <h2 id="termsTitle" data-i18n="modal.termsTitle">Terms &amp; Conditions</h2>
-<p class="legal-updated">Last updated: 25 October 2026</p>
-<p class="modal-intro">
-        These terms apply to your use of the Dream Property website, marketplace, software, and app, and, where relevant, our property management services. By using this website, creating an account, or placing a listing, you agree to them. If you do not agree, please do not use the website. The version shown on this website is the current version.
-      </p>
+<p class="legal-updated">Last updated: 3 December 2026</p>
+<p class="modal-intro">These terms apply to your use of the Dream Property website and online marketplace. By using this website, creating an account, or placing a listing, you agree to them. If you do not agree, please do not use the website. The version shown on this website is the current version.</p>
+<h3>Early access</h3>
+<p>Dream Property is in development and is currently available only to a small number of selected agencies and participants. Sign-up is not available to the public, features may change, be limited, or be withdrawn, and the website may contain errors or be unavailable at times. Early access does not create any promise that features or listings will be available.</p>
 <h3>Who we are and what we do</h3>
-<p>Dream Property Limited (“Dream Property”, “we”, “us”, and “our”) is a New Zealand company based in Auckland. We provide two things: an online property marketplace where users advertise properties for sale, rent, lease, or flatshare, and residential and commercial property management services provided under separate written agreements.</p>
+<p>Dream Property Limited (“Dream Property”, “we”, “us”, and “our”) is a New Zealand company based in Auckland. We provide an online marketplace where users advertise properties for rent, sale, lease, or flatsharing.</p>
 <h3>We are not a real estate agency</h3>
-<p>Dream Property is not a real estate agency and does not carry out real estate agency work under the Real Estate Agents Act 2008. We do not list, market, negotiate, or sell properties on behalf of others. We do not act as agent for any buyer, seller, landlord, or tenant in a sale, we do not hold deposits or purchase money, and we are not a party to any sale and purchase agreement. The marketplace is a platform for users to advertise their own properties. If you want someone to sell a property for you, you must engage a licensed real estate agent separately. Nothing on this website is real estate, legal, financial, tax, building, or investment advice.</p>
+<p>Dream Property is an online listing platform only. We are not a real estate agency and do not carry out real estate agency work under the Real Estate Agents Act 2008. We do not list, market, negotiate, or sell properties on behalf of owners or anyone else, we do not act as agent for any buyer, seller, landlord, or tenant, we do not hold deposits, bonds, or purchase money, and we are not a party to any sale and purchase agreement, tenancy, lease, or flatshare arrangement. Advertisers remain responsible for their own listings and for holding any licence the law requires of them. Nothing on this website is real estate, legal, financial, tax, building, or investment advice.</p>
 <h3>Using the marketplace</h3>
-<p>We provide the venue only. Any sale, lease, tenancy, or other agreement is made directly between users. We do not verify users, listings, or documents, and we do not guarantee that any listing is accurate, available, or lawful. You are responsible for your own due diligence. Before buying, this includes inspecting the property, obtaining a LIM report, building inspection, and title search, and getting independent legal advice. Before renting, it includes inspecting the property and signing a written tenancy agreement. Never send money before inspecting a property, and report suspicious listings or users to us.</p>
+<p>We provide the venue only. Any sale, lease, tenancy, or other agreement is made directly between users. We do not verify users, listings, or documents, and we do not guarantee that any listing is accurate, available, or lawful. You are responsible for your own due diligence. Before buying, this includes inspecting the property, obtaining a LIM report, a building inspection, and a title search, and getting independent legal advice. Before renting, it includes inspecting the property and signing a written tenancy agreement. Never send money before inspecting a property, and report suspicious listings or users to us.</p>
 <h3>Rules for advertisers</h3>
 <p>If you place a listing, you confirm and agree that:</p>
 <ul>
-<li>You own the property or have the owner’s authority to advertise it.</li>
+<li>You own the property or have the owner’s authority to advertise it, and you will give us proof of that authority if we ask.</li>
+<li>If you are a licensed real estate agent or agency, you remain responsible for meeting your obligations under the Real Estate Agents Act 2008 and its rules, including when you advertise through the marketplace, and you hold the licence required for any agency work you carry out.</li>
 <li>The information, photos, and price you provide are accurate and not misleading or deceptive, as the Fair Trading Act 1986 requires, and you will keep them up to date and remove the listing when it is no longer available.</li>
-<li>Your listing and dealings comply with all applicable laws, including the Residential Tenancies Act 1986, the Healthy Homes Standards, the Human Rights Act 1993 (including its rules against unlawful discrimination), and the Building Act 2004.</li>
-<li>You own, or have permission to use, all photos and content you upload.</li>
-<li>If you are a licensed real estate agent, you remain responsible for meeting your own obligations under the Real Estate Agents Act 2008 when you advertise through the marketplace.</li>
+<li>Your listing and dealings comply with all applicable laws, including the Residential Tenancies Act 1986 (including the requirement to state the rent for a rental listing and the prohibition on inviting or encouraging rent bidding), the Healthy Homes Standards, the Human Rights Act 1993 (including its rules against unlawful discrimination), the Building Act 2004, and the Privacy Act 2020.</li>
+<li>You own, or have permission to use, all photos and content you upload, and you have the consent of any person whose personal information or image appears in your listing.</li>
+<li>You will not use the marketplace to advertise anything unlawful, or to collect fees or deposits from people for properties you have no authority to let or sell.</li>
 </ul>
 <h3>Your content</h3>
-<p>You keep ownership of the content you upload. You give us a non-exclusive, worldwide, royalty-free licence to host, display, resize, reproduce, and distribute that content to operate and promote the marketplace. We may remove any content or listing at our discretion, including content that breaches these terms or that may harm others. You are responsible for your content, including any claim that it infringes someone else’s rights.</p>
+<p>You keep ownership of the content you upload. You give us a non-exclusive, worldwide, royalty-free licence to host, display, resize, reproduce, and distribute that content to operate and promote the marketplace. We may remove or restrict any content or listing at our discretion, including content that breaches these terms or that may harm others. You are responsible for your content, including any claim that it infringes someone else’s rights. If you believe content on the website infringes your rights or is harmful, unlawful, or misleading, email <a href="mailto:info@dreamproperty.co.nz">info@dreamproperty.co.nz</a> and we will review it promptly.</p>
 <h3>Accounts</h3>
-<p>You must be 18 or over and give accurate information. Keep your login details confidential and tell us immediately if you suspect unauthorised use. You are responsible for all activity under your account.</p>
-<h3>Property management services</h3>
-<p>Our property management services are governed by a separate written management agreement. These terms apply alongside it, and if they conflict, the management agreement prevails for those services. We manage properties on behalf of owners. For residential tenancies we act in line with the Residential Tenancies Act 1986, including lodging bonds with Tenancy Services, and for commercial properties we act in line with the lease and the Property Law Act 2007. Unless the management agreement says otherwise, the owner remains the landlord and is responsible for the property, its insurance, and legal compliance. We do not guarantee that a property will be tenanted, any level of rental income, or the conduct of any tenant. Tenancy disputes may be taken to the Tenancy Tribunal.</p>
-<h3>Fees and payments</h3>
-<p>Where fees apply to marketplace services, we will show them before you confirm your purchase. Prices are in New Zealand dollars, and we will state whether GST is included or added. Payments are processed by third-party providers. Unless the law requires otherwise or we agree in writing, fees are non-refundable once a listing is published, and no refund is given if we remove a listing for breach of these terms. We may change our fees for future purchases. Property management fees are set out in your management agreement.</p>
+<p>When accounts become available, you must be 18 or over and give accurate information. Keep your login details confidential and tell us immediately if you suspect unauthorised use. You are responsible for all activity under your account.</p>
+<h3>Fees</h3>
+<p>No fees are currently charged for early access. If we introduce fees, we will show them clearly, in New Zealand dollars and stating whether GST is included, before you confirm any purchase, and we will give existing advertisers reasonable notice before any fee applies to them. Unless the law requires otherwise or we agree in writing, fees are non-refundable once a listing is published.</p>
 <h3>Acceptable use</h3>
 <p>You must not:</p>
 <ul>
@@ -669,13 +464,13 @@
 <li>Introduce malware, interfere with the website’s security or operation, or reverse engineer our software.</li>
 </ul>
 <h3>Intellectual property</h3>
-<p>The website, the Dream Property name and logo, our software and app, and all designs and text, other than user content, are owned by or licensed to us and protected by the Copyright Act 1994 and other laws. You may view and use the website for your own lawful purposes. You may not copy, modify, or commercially use any of it without our written permission.</p>
+<p>The website, the Dream Property name and logo, our software, and all designs and text, other than user content, are owned by or licensed to us and protected by the Copyright Act 1994 and other laws. You may view and use the website for your own lawful purposes. You may not copy, modify, or commercially use any of it without our written permission.</p>
 <h3>Third-party links and services</h3>
 <p>The website may link to third-party websites and services. We do not control or endorse them and are not responsible for them.</p>
 <h3>Disclaimers</h3>
 <p>The website and its content are provided “as is” and “as available”. Information is general in nature, and any estimate or automated figure is not a valuation. To the extent the law allows, we do not promise that the website will be uninterrupted, error-free, or secure, and we exclude all warranties not expressly stated in these terms.</p>
 <h3>Limit of liability</h3>
-<p>Nothing in these terms limits any right you have as a consumer under the Consumer Guarantees Act 1993 or the Fair Trading Act 1986 that cannot lawfully be excluded. Subject to that, and to the maximum extent the law allows, we are not liable for indirect or consequential loss, or for loss of profit, revenue, opportunity, or data. We are also not liable for loss arising from listings, dealings between users, reliance on content, the acts of third parties, or interruptions to the website. Our total liability to you in connection with the marketplace is limited to the fees you paid us for the relevant service in the 12 months before the claim arose. Liability for property management services is governed by your management agreement. If you use the website for business purposes, you agree that, to the extent the law allows, the Consumer Guarantees Act 1993 and the Fair Trading Act 1986 do not apply to the services we provide.</p>
+<p>Nothing in these terms limits any right you have as a consumer under the Consumer Guarantees Act 1993 or the Fair Trading Act 1986 that cannot lawfully be excluded. Subject to that, and to the maximum extent the law allows, we are not liable for indirect or consequential loss, or for loss of profit, revenue, opportunity, or data. We are also not liable for loss arising from listings, dealings between users, reliance on content, the acts of third parties, or interruptions to the website. Our total liability to you in connection with the marketplace is limited to the fees you paid us for the relevant service in the 12 months before the claim arose (or NZ$100 if you paid none). If you use the website for business purposes, you agree that, to the extent the law allows, the Consumer Guarantees Act 1993 and sections 9, 12A, and 13 of the Fair Trading Act 1986 do not apply to the services we provide.</p>
 <h3>Indemnity</h3>
 <p>To the extent the law allows, you agree to compensate us for loss and reasonable legal costs we incur because of your breach of these terms, your content, or your listing, except to the extent we caused the loss.</p>
 <h3>Suspension and termination</h3>
@@ -692,270 +487,270 @@
 </div>
 
 <script>
-    (function () {
+(function () {
+  /* ---------- Listings: add real listings here (none yet) ---------- */
+  // Example shape: { id:"1", cat:"rent|sale|lease|flat", title:"", address:"", price:450, priceText:"$450 per week",
+  //                  type:"house", beds:3, baths:1, cars:1, area:0, img:"https://..." }
+  var LISTINGS = [];
 
-      /* ---------- Language toggle (EN ↔ ZH) ---------- */
-      var I18N = {
-        en: {
-          "hero.eyebrow": "Real Estate Services",
-          "hero.getInTouch": "Get In Touch",
-          "hero.login": "Login",
-          "login.eyebrow": "Login",
-          "login.welcome": "Welcome",
-          "login.back": "back",
-          "login.desc": "Choose the portal that suits you. Tenants and owners can sign in today. Partner access for other property management companies is coming soon.",
-          "login.tenantTitle": "Tenant Login",
-          "login.tenantDesc": "Sign in to your account as a residential, commercial, or industrial tenant.",
-          "login.tenantBtn": "Tenant Login →",
-          "login.ownerTitle": "Owner Login",
-          "login.ownerDesc": "Sign in to your account as a residential, commercial, or industrial property owner.",
-          "login.ownerBtn": "Owner Login →",
-          "login.partnerTitle": "Partner Login",
-          "login.partnerDesc": "For property management and real estate companies that will use the Dream Property app. Coming soon.",
-          "login.comingSoon": "Coming Soon",
-          "contact.eyebrow": "Get In Touch",
-          "contact.ready": "Ready to",
-          "contact.nightmare": "leave your property nightmare behind",
-          "contact.q": "?",
-          "contact.desc": "Experience property management the way it should be. Dream Property is here to make your real estate experience more efficient, stress-free, and more professional. Let us start the conversation today.",
-          "contact.emailLabel": "Email Us",
-          "contact.sendEmail": "Send an email →",
-          "footer.listings": "Listings",
-          "footer.forSale": "For Sale",
-          "footer.forRent": "For Rent",
-          "footer.search": "Search Listings",
-          "footer.company": "Company",
-          "footer.about": "About Us",
-          "footer.contact": "Contact",
-          "footer.access": "Access",
-          "footer.tenantLogin": "Tenant Login",
-          "footer.ownerLogin": "Owner Login",
-          "footer.privacy": "Privacy Policy",
-          "footer.terms": "Terms & Conditions",
-          "modal.tenantTitle": "Tenant Login",
-          "modal.ownerTitle": "Owner Login",
-          "modal.username": "Username",
-          "modal.password": "Password",
-          "modal.loginBtn": "Login",
-          "modal.loginError": "Incorrect Username / Password. Please Try Again.",
-          "modal.privacyTitle": "Privacy Policy",
-          "modal.termsTitle": "Terms & Conditions",
-          "modal.legal": "Legal",
-          "modal.tenants": "Tenants",
-          "modal.owners": "Owners"
-        },
-        zh: {
-          "hero.eyebrow": "房地产服务",
-          "hero.getInTouch": "联系我们",
-          "hero.login": "登录",
-          "login.eyebrow": "登录",
-          "login.welcome": "欢迎",
-          "login.back": "回来",
-          "login.desc": "选择适合您的入口。租户和业主现已可以登录。其他物业管理公司的合作伙伴访问即将推出。",
-          "login.tenantTitle": "租户登录",
-          "login.tenantDesc": "以住宅、商业或工业租户身份登录您的账户。",
-          "login.tenantBtn": "租户登录 →",
-          "login.ownerTitle": "业主登录",
-          "login.ownerDesc": "以住宅、商业或工业物业业主身份登录您的账户。",
-          "login.ownerBtn": "业主登录 →",
-          "login.partnerTitle": "合作伙伴登录",
-          "login.partnerDesc": "供将使用 Dream Property 应用的物业管理与房地产公司使用。即将推出。",
-          "login.comingSoon": "即将推出",
-          "contact.eyebrow": "联系我们",
-          "contact.ready": "准备好",
-          "contact.nightmare": "告别您的物业烦恼",
-          "contact.q": "了吗？",
-          "contact.desc": "体验应有的物业管理方式。Dream Property 致力于让您的房地产体验更高效、更省心、更专业。今天就开始对话吧。",
-          "contact.emailLabel": "发邮件给我们",
-          "contact.sendEmail": "发送邮件 →",
-          "footer.listings": "房源",
-          "footer.forSale": "出售",
-          "footer.forRent": "出租",
-          "footer.search": "搜索房源",
-          "footer.company": "公司",
-          "footer.about": "关于我们",
-          "footer.contact": "联系",
-          "footer.access": "访问",
-          "footer.tenantLogin": "租户登录",
-          "footer.ownerLogin": "业主登录",
-          "footer.privacy": "隐私政策",
-          "footer.terms": "条款与条件",
-          "modal.tenantTitle": "租户登录",
-          "modal.ownerTitle": "业主登录",
-          "modal.username": "用户名",
-          "modal.password": "密码",
-          "modal.loginBtn": "登录",
-          "modal.loginError": "用户名或密码不正确，请重试。",
-          "modal.privacyTitle": "隐私政策",
-          "modal.termsTitle": "条款与条件",
-          "modal.legal": "法律",
-          "modal.tenants": "租户",
-          "modal.owners": "业主"
-        }
-      };
+  var I18N = {
+    en: {
+      "nav.watchlist":"Watchlist","nav.login":"Login","nav.signup":"Sign Up",
+      "hero.eyebrow":"Property Marketplace","hero.badge":"Early Access",
+      "hero.notice":"Dream Property is still in development. Only a few selected agencies and participants can list properties during these early days.",
+      "tab.rent":"For Rent","tab.sale":"For Sale","tab.lease":"For Lease","tab.flat":"Flatmates",
+      "f.loc":"Location","f.locPh":"Suburb, city or region","f.type":"Property type","f.beds":"Bedrooms","f.any":"Any",
+      "f.minRent":"Min rent / week","f.maxRent":"Max rent / week","f.minPrice":"Min price","f.maxPrice":"Max price",
+      "f.minArea":"Min floor area","f.maxArea":"Max floor area","f.room":"Room type","f.avail":"Available from","search":"Search",
+      "o.house":"House","o.apartment":"Apartment","o.townhouse":"Townhouse","o.unit":"Unit","o.section":"Section","o.lifestyle":"Lifestyle",
+      "o.office":"Office","o.retail":"Retail","o.industrial":"Industrial","o.warehouse":"Warehouse","o.hospitality":"Hospitality",
+      "o.private":"Private room","o.shared":"Shared room","o.ensuite":"Room with ensuite",
+      "sug.eyebrow":"Suggested","sug.title1":"Suggested","sug.title2":"properties","sug.clear":"Clear search",
+      "sug.empty":"Currently no available properties","sug.emptyText":"Listings from our early access agencies will appear here. Check back soon.",
+      "res.eyebrow":"Search results","res.title1":"Search","res.title2":"results","res.empty":"Currently no available properties","res.emptyText":"Nothing matches your search yet. New listings from our early access agencies will appear here.",
+      "contact.eyebrow":"Get In Touch","contact.ready":"Want to","contact.nightmare":"list with Dream Property","contact.q":"?",
+      "contact.desc":"Access is currently limited to a small group of selected agencies while we build and test the platform. Email us to discuss using Dream Property.",
+      "contact.emailLabel":"Email Us","contact.sendEmail":"Send an email →",
+      "footer.listings":"Listings","footer.company":"Company","footer.contact":"Contact","footer.access":"Access",
+      "footer.privacy":"Privacy Policy","footer.terms":"Terms & Conditions",
+      "modal.welcome":"Welcome back","modal.username":"Username","modal.password":"Password","modal.noAccount":"Don’t have an account?","modal.haveAccount":"Already have an account?",
+      "modal.loginError":"Incorrect Username / Password. Please Try Again.",
+      "modal.signupTitle":"Sign up isn’t available yet",
+      "modal.signupText":"Dream Property is still in development and is currently open only to a small number of selected agencies and participants. Sign up is not available right now. To discuss using this platform, please contact us.",
+      "modal.emailUs":"Email Us","modal.privacyTitle":"Privacy Policy","modal.termsTitle":"Terms & Conditions","modal.legal":"Legal",
+      "watch.eyebrow":"Saved","watch.empty":"Your watchlist is empty","watch.emptyText":"Tap the heart on any property to save it here. Your watchlist is stored on this device.",
+      "card.save":"Save to watchlist","card.bed":"bed","card.bath":"bath","card.car":"car"
+    },
+    zh: {
+      "nav.watchlist":"关注列表","nav.login":"登录","nav.signup":"注册",
+      "hero.eyebrow":"房产平台","hero.badge":"抢先体验",
+      "hero.notice":"Dream Property 仍在开发中。现阶段仅有少数经过挑选的中介公司和参与者可以发布房源。",
+      "tab.rent":"出租","tab.sale":"出售","tab.lease":"商业租赁","tab.flat":"合租",
+      "f.loc":"地点","f.locPh":"区域、城市或地区","f.type":"房产类型","f.beds":"卧室","f.any":"不限",
+      "f.minRent":"最低周租金","f.maxRent":"最高周租金","f.minPrice":"最低价格","f.maxPrice":"最高价格",
+      "f.minArea":"最小面积","f.maxArea":"最大面积","f.room":"房间类型","f.avail":"入住日期","search":"搜索",
+      "o.house":"独立屋","o.apartment":"公寓","o.townhouse":"联排别墅","o.unit":"单元房","o.section":"土地","o.lifestyle":"生活方式地产",
+      "o.office":"办公室","o.retail":"零售","o.industrial":"工业","o.warehouse":"仓库","o.hospitality":"餐饮酒店",
+      "o.private":"独立房间","o.shared":"共享房间","o.ensuite":"带独立卫浴房间",
+      "sug.eyebrow":"推荐","sug.title1":"推荐","sug.title2":"房源","sug.clear":"清除搜索",
+      "sug.empty":"目前暂无可用房源","sug.emptyText":"抢先体验中介公司发布的房源将显示在这里，请稍后再来。",
+      "res.eyebrow":"搜索结果","res.title1":"搜索","res.title2":"结果","res.empty":"目前暂无可用房源","res.emptyText":"暂时没有符合条件的房源。抢先体验中介公司发布的新房源将显示在这里。",
+      "contact.eyebrow":"联系我们","contact.ready":"想要","contact.nightmare":"在 Dream Property 发布房源","contact.q":"吗？",
+      "contact.desc":"在我们开发和测试平台期间，访问权限仅限于少数经过挑选的中介公司。欢迎发邮件与我们洽谈使用事宜。",
+      "contact.emailLabel":"发邮件给我们","contact.sendEmail":"发送邮件 →",
+      "footer.listings":"房源","footer.company":"公司","footer.contact":"联系","footer.access":"访问",
+      "footer.privacy":"隐私政策","footer.terms":"条款与条件",
+      "modal.welcome":"欢迎回来","modal.username":"用户名","modal.password":"密码","modal.noAccount":"还没有账户？","modal.haveAccount":"已有账户？",
+      "modal.loginError":"用户名或密码不正确，请重试。",
+      "modal.signupTitle":"暂未开放注册",
+      "modal.signupText":"Dream Property 仍在开发中，目前仅向少数经过挑选的中介公司和参与者开放。现在无法注册。如需了解使用本平台，请联系我们。",
+      "modal.emailUs":"发邮件给我们","modal.privacyTitle":"隐私政策","modal.termsTitle":"条款与条件","modal.legal":"法律",
+      "watch.eyebrow":"已保存","watch.empty":"您的关注列表是空的","watch.emptyText":"点击任意房源上的爱心即可保存到这里。关注列表保存在此设备上。",
+      "card.save":"加入关注列表","card.bed":"卧","card.bath":"卫","card.car":"车位"
+    }
+  };
 
-      var currentLang = localStorage.getItem("dp_lang") || "en";
+  var currentLang = "en";
+  try { currentLang = localStorage.getItem("dp_lang") || "en"; } catch (e) {}
+  function t(k) { return (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || k; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function money(n) { return n >= 1e6 ? "$" + (n / 1e6) + "m" : n >= 1e3 ? "$" + (n / 1e3) + "k" : "$" + n; }
 
-      function applyLanguage(lang) {
-        currentLang = lang;
-        localStorage.setItem("dp_lang", lang);
-        document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en-NZ";
+  /* ---------- Search tabs and fields ---------- */
+  var RENT = [200,300,400,500,600,700,800,1000,1500];
+  var PRICE = [300000,400000,500000,600000,800000,1000000,1500000,2000000,3000000,5000000];
+  var AREA = [50,100,200,500,1000,5000];
+  var FLATRENT = [100,150,200,250,300,400];
+  var BEDS = [1,2,3,4,5];
+  var HOMES = ["house","apartment","townhouse","unit"];
+  var TABS = ["rent","sale","lease","flat"];
+  var FIELDS = {
+    rent: [{n:"loc",w:1},{n:"type",o:HOMES},{n:"beds",b:1},{n:"min",k:"f.minRent",m:RENT},{n:"max",k:"f.maxRent",m:RENT}],
+    sale: [{n:"loc",w:1},{n:"type",o:["house","apartment","townhouse","section","lifestyle"]},{n:"beds",b:1},{n:"min",k:"f.minPrice",m:PRICE},{n:"max",k:"f.maxPrice",m:PRICE}],
+    lease:[{n:"loc",w:1},{n:"type",o:["office","retail","industrial","warehouse","hospitality"]},{n:"min",k:"f.minArea",a:AREA},{n:"max",k:"f.maxArea",a:AREA}],
+    flat: [{n:"loc",w:1},{n:"room",k:"f.room",o:["private","shared","ensuite"]},{n:"min",k:"f.minRent",m:FLATRENT},{n:"max",k:"f.maxRent",m:FLATRENT},{n:"avail",d:1}]
+  };
+  var activeTab = "rent";
+  var searching = false;
 
-        var dict = I18N[lang] || I18N.en;
-        document.querySelectorAll("[data-i18n]").forEach(function (el) {
-          var key = el.getAttribute("data-i18n");
-          if (dict[key] != null) el.textContent = dict[key];
-        });
-
-        // Login error messages
-        document.querySelectorAll(".login-error").forEach(function (el) {
-          el.textContent = dict["modal.loginError"];
-        });
-
-        // Modal eyebrows that are static text
-        var tenantEyebrow = document.querySelector("#modal-tenant-login .eyebrow");
-        if (tenantEyebrow) tenantEyebrow.textContent = dict["modal.tenants"];
-        var ownerEyebrow = document.querySelector("#modal-landlord-login .eyebrow");
-        if (ownerEyebrow) ownerEyebrow.textContent = dict["modal.owners"];
-        document.querySelectorAll("#modal-privacy .eyebrow, #modal-terms .eyebrow").forEach(function (el) {
-          el.textContent = dict["modal.legal"];
-        });
-
-        // Toggle button: when in English show 中文; when in Chinese show EN
-        var glyph = document.getElementById("langGlyph");
-        var label = document.getElementById("langLabel");
-        var btn = document.getElementById("langToggle");
-        if (lang === "zh") {
-          if (glyph) glyph.textContent = "EN";
-          if (label) label.textContent = "English";
-          if (btn) {
-            btn.setAttribute("aria-label", "Switch to English");
-            btn.setAttribute("title", "English");
-          }
-        } else {
-          if (glyph) glyph.textContent = "中";
-          if (label) label.textContent = "中文";
-          if (btn) {
-            btn.setAttribute("aria-label", "Switch to Chinese");
-            btn.setAttribute("title", "中文 / Chinese");
-          }
-        }
+  function renderTabs() {
+    document.getElementById("searchTabs").innerHTML = TABS.map(function (id) {
+      return '<button type="button" role="tab" class="search-tab' + (id === activeTab ? " active" : "") + '" data-tabid="' + id + '" aria-selected="' + (id === activeTab) + '">' + esc(t("tab." + id)) + "</button>";
+    }).join("");
+  }
+  function renderForm() {
+    var html = FIELDS[activeTab].map(function (f) {
+      var label = t(f.k || (f.n === "loc" ? "f.loc" : f.n === "type" ? "f.type" : f.n === "beds" ? "f.beds" : "f.avail"));
+      var ctl;
+      if (f.n === "loc") ctl = '<input type="text" name="loc" autocomplete="off" placeholder="' + esc(t("f.locPh")) + '">';
+      else if (f.d) ctl = '<input type="date" name="avail">';
+      else {
+        var opts = '<option value="">' + esc(t("f.any")) + "</option>";
+        if (f.o) opts += f.o.map(function (v) { return '<option value="' + v + '">' + esc(t("o." + v)) + "</option>"; }).join("");
+        if (f.b) opts += BEDS.map(function (v) { return '<option value="' + v + '">' + v + "+</option>"; }).join("");
+        if (f.m) opts += f.m.map(function (v) { return '<option value="' + v + '">' + money(v) + "</option>"; }).join("");
+        if (f.a) opts += f.a.map(function (v) { return '<option value="' + v + '">' + v + " m²</option>"; }).join("");
+        ctl = '<select name="' + f.n + '">' + opts + "</select>";
       }
+      return '<label class="search-field' + (f.w ? " wide" : "") + '"><span>' + esc(label) + "</span>" + ctl + "</label>";
+    }).join("");
+    html += '<button type="submit" class="button button-primary">' + esc(t("search")) + "</button>";
+    document.getElementById("searchForm").innerHTML = html;
+  }
+  function setTab(id) { activeTab = id; renderTabs(); renderForm(); }
 
-      var langToggle = document.getElementById("langToggle");
-      if (langToggle) {
-        langToggle.addEventListener("click", function () {
-          applyLanguage(currentLang === "en" ? "zh" : "en");
-        });
-      }
-      // Apply saved language on load
-      applyLanguage(currentLang);
+  /* ---------- Watchlist ---------- */
+  var watch = [];
+  try { watch = JSON.parse(localStorage.getItem("dp_watch") || "[]"); if (!Array.isArray(watch)) watch = []; } catch (e) { watch = []; }
+  function saveWatch() { try { localStorage.setItem("dp_watch", JSON.stringify(watch)); } catch (e) {} }
+  function toggleWatch(id) {
+    var i = watch.indexOf(id);
+    if (i > -1) watch.splice(i, 1); else watch.push(id);
+    saveWatch(); refreshHearts(); renderWatchlist();
+  }
+  function heart(id) {
+    var on = watch.indexOf(id) > -1;
+    return '<button type="button" class="heart' + (on ? " on" : "") + '" data-heart="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + esc(t("card.save")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></button>';
+  }
+  function refreshHearts() {
+    document.querySelectorAll("[data-heart]").forEach(function (b) {
+      var on = watch.indexOf(b.getAttribute("data-heart")) > -1;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+    });
+    var c = document.getElementById("watchCount");
+    c.textContent = watch.length; c.hidden = watch.length === 0;
+  }
 
+  /* ---------- Listing cards ---------- */
+  function card(l) {
+    var img = /^https:\/\//.test(l.img || "") ? ' style="background-image:url(\'' + esc(l.img) + '\')"' : "";
+    var meta = [];
+    if (l.beds) meta.push(l.beds + " " + t("card.bed"));
+    if (l.baths) meta.push(l.baths + " " + t("card.bath"));
+    if (l.cars) meta.push(l.cars + " " + t("card.car"));
+    if (l.area) meta.push(l.area + " m²");
+    return '<article class="listing-card"><div class="listing-img"' + img + "></div>" + heart(String(l.id)) +
+      '<div class="listing-body"><div class="listing-tag">' + esc(t("tab." + l.cat)) + "</div><h3>" + esc(l.title) + "</h3><p>" + esc(l.address) + "</p>" +
+      '<div class="listing-price">' + esc(l.priceText || "") + '</div><div class="listing-meta">' + esc(meta.join(" · ")) + "</div></div></article>";
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  var suggested = shuffle(LISTINGS).slice(0, 6);
+  var results = [];
 
-      var menuToggle = document.getElementById("menuToggle");
-      var mainNavigation = document.getElementById("mainNavigation");
-      if (menuToggle && mainNavigation) {
-        menuToggle.addEventListener("click", function () {
-          var isOpen = mainNavigation.classList.toggle("open");
-          menuToggle.setAttribute("aria-expanded", String(isOpen));
-          menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-        });
-        mainNavigation.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            mainNavigation.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.setAttribute("aria-label", "Open navigation menu");
-          });
-        });
-      }
-      var siteHeader = document.getElementById("siteHeader");
-      function updateHeader() {
-        if (!siteHeader) return;
-        if (window.scrollY > 30) siteHeader.classList.add("scrolled");
-        else siteHeader.classList.remove("scrolled");
-      }
-      window.addEventListener("scroll", updateHeader, { passive: true });
-      updateHeader();
-      var siteIntro = document.getElementById("siteIntro");
-      function hideSiteIntro() {
-        if (!siteIntro || siteIntro.classList.contains("hidden")) return;
-        siteIntro.classList.add("hidden");
-        siteIntro.setAttribute("aria-hidden", "true");
-      }
-      // Do not wait for window.load (hero video can delay or block it).
-      // Start the hide timer as soon as the DOM is ready.
-      function startIntroTimer() {
-        setTimeout(hideSiteIntro, 1450);
-      }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", startIntroTimer);
-      } else {
-        startIntroTimer();
-      }
-      // Absolute fallback so the splash never gets stuck
-      setTimeout(hideSiteIntro, 3200);
-      document.querySelectorAll("[data-login-form]").forEach(function (form) {
-        var loginError = form.querySelector(".login-error");
-        var passwordInput = form.querySelector('input[type="password"]');
-        form.addEventListener("submit", function (event) {
-          event.preventDefault();
-          if (loginError) loginError.hidden = false;
-          if (passwordInput) {
-            passwordInput.value = "";
-            passwordInput.focus();
-          }
-        });
-        form.querySelectorAll("input").forEach(function (input) {
-          input.addEventListener("input", function () {
-            if (loginError) loginError.hidden = true;
-          });
-        });
-      });
-      var activeModal = null;
-      var previousFocusedElement = null;
-      function openModal(modalName) {
-        var modal = document.getElementById("modal-" + modalName);
-        if (!modal) return;
-        previousFocusedElement = document.activeElement;
-        activeModal = modal;
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.classList.add("modal-open");
-        var closeButton = modal.querySelector(".modal-close");
-        if (closeButton) setTimeout(function () { closeButton.focus(); }, 50);
-      }
-      function closeModal() {
-        if (!activeModal) return;
-        activeModal.classList.remove("open");
-        activeModal.setAttribute("aria-hidden", "true");
-        activeModal.querySelectorAll("form").forEach(function (form) {
-          form.reset();
-          var formError = form.querySelector(".login-error");
-          if (formError) formError.hidden = true;
-        });
-        document.body.classList.remove("modal-open");
-        activeModal = null;
-        if (previousFocusedElement && previousFocusedElement.focus) {
-          setTimeout(function () { previousFocusedElement.focus(); }, 20);
-        }
-        previousFocusedElement = null;
-      }
-      document.querySelectorAll("[data-modal]").forEach(function (trigger) {
-        trigger.addEventListener("click", function (event) {
-          event.preventDefault();
-          openModal(trigger.getAttribute("data-modal"));
-        });
-      });
-      document.querySelectorAll("[data-close-modal]").forEach(function (element) {
-        element.addEventListener("click", function () { closeModal(); });
-      });
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && activeModal) closeModal();
-      });
-      var yearEl = document.getElementById("currentYear");
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-    })();
-  </script>
+  function renderListings() {
+    var list = searching ? results : suggested;
+    var grid = document.getElementById("listingGrid"), empty = document.getElementById("emptyState");
+    grid.innerHTML = list.map(card).join("");
+    grid.hidden = list.length === 0; empty.hidden = list.length !== 0;
+    var p = searching ? "res." : "sug.";
+    document.getElementById("listEyebrow").textContent = t(p + "eyebrow");
+    document.getElementById("listTitle").innerHTML = esc(t(p + "title1")) + ' <span class="gold-text">' + esc(t(p + "title2")) + "</span>";
+    document.getElementById("emptyTitle").textContent = t(p + "empty");
+    document.getElementById("emptyText").textContent = t(p + "emptyText");
+    document.getElementById("clearSearch").hidden = !searching;
+    refreshHearts();
+  }
+  function renderWatchlist() {
+    var items = LISTINGS.filter(function (l) { return watch.indexOf(String(l.id)) > -1; });
+    document.getElementById("watchList").innerHTML = items.map(card).join("");
+    document.getElementById("watchEmpty").hidden = items.length !== 0;
+  }
+  function runSearch(form) {
+    var v = {}; new FormData(form).forEach(function (val, k) { v[k] = String(val).trim(); });
+    results = LISTINGS.filter(function (l) {
+      if (l.cat !== activeTab) return false;
+      if (v.loc && (l.address || "").toLowerCase().indexOf(v.loc.toLowerCase()) < 0) return false;
+      if (v.type && l.type !== v.type) return false;
+      if (v.room && l.type !== v.room) return false;
+      if (v.beds && (l.beds || 0) < +v.beds) return false;
+      var val = l.cat === "lease" ? l.area : l.price;
+      if (v.min && (val || 0) < +v.min) return false;
+      if (v.max && (val || 0) > +v.max) return false;
+      return true;
+    });
+    searching = true; renderListings();
+    document.getElementById("suggested").scrollIntoView({ behavior: "smooth" });
+  }
+
+  /* ---------- Language ---------- */
+  function applyLanguage(lang) {
+    currentLang = lang;
+    try { localStorage.setItem("dp_lang", lang); } catch (e) {}
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en-NZ";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll(".login-error").forEach(function (el) { el.textContent = t("modal.loginError"); });
+    document.querySelectorAll("#modal-privacy .eyebrow, #modal-terms .eyebrow").forEach(function (el) { el.textContent = t("modal.legal"); });
+    var glyph = document.getElementById("langGlyph"), label = document.getElementById("langLabel"), btn = document.getElementById("langToggle");
+    if (lang === "zh") { glyph.textContent = "EN"; label.textContent = "English"; btn.setAttribute("aria-label", "Switch to English"); btn.setAttribute("title", "English"); }
+    else { glyph.textContent = "中"; label.textContent = "中文"; btn.setAttribute("aria-label", "Switch to Chinese"); btn.setAttribute("title", "中文 / Chinese"); }
+    renderTabs(); renderForm(); renderListings(); renderWatchlist();
+  }
+  document.getElementById("langToggle").addEventListener("click", function () { applyLanguage(currentLang === "en" ? "zh" : "en"); });
+
+  /* ---------- Events ---------- */
+  document.getElementById("searchTabs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tabid]"); if (b) setTab(b.getAttribute("data-tabid"));
+  });
+  document.getElementById("searchForm").addEventListener("submit", function (e) { e.preventDefault(); runSearch(e.target); });
+  document.getElementById("clearSearch").addEventListener("click", function () { searching = false; renderListings(); });
+  document.addEventListener("click", function (e) {
+    var h = e.target.closest("[data-heart]"); if (h) { toggleWatch(h.getAttribute("data-heart")); return; }
+    var tb = e.target.closest("[data-tab]");
+    if (tb) { setTab(tb.getAttribute("data-tab")); document.getElementById("home").scrollIntoView({ behavior: "smooth" }); }
+  });
+
+  var siteHeader = document.getElementById("siteHeader");
+  function updateHeader() { siteHeader.classList.toggle("scrolled", window.scrollY > 30); }
+  window.addEventListener("scroll", updateHeader, { passive: true }); updateHeader();
+
+  var siteIntro = document.getElementById("siteIntro");
+  function hideSiteIntro() {
+    if (!siteIntro || siteIntro.classList.contains("hidden")) return;
+    siteIntro.classList.add("hidden"); siteIntro.setAttribute("aria-hidden", "true");
+  }
+  function startIntroTimer() { setTimeout(hideSiteIntro, 1450); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startIntroTimer); else startIntroTimer();
+  setTimeout(hideSiteIntro, 3200);
+
+  /* Login is a placeholder: nothing is sent anywhere */
+  document.querySelectorAll("[data-login-form]").forEach(function (form) {
+    var err = form.querySelector(".login-error"), pw = form.querySelector('input[type="password"]');
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); if (err) err.hidden = false;
+      if (pw) { pw.value = ""; pw.focus(); }
+    });
+    form.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", function () { if (err) err.hidden = true; }); });
+  });
+
+  var activeModal = null, prevFocus = null;
+  function openModal(name) {
+    var m = document.getElementById("modal-" + name); if (!m) return;
+    if (name === "watchlist") renderWatchlist();
+    prevFocus = document.activeElement; activeModal = m;
+    m.classList.add("open"); m.setAttribute("aria-hidden", "false"); document.body.classList.add("modal-open");
+    var c = m.querySelector(".modal-close"); if (c) setTimeout(function () { c.focus(); }, 50);
+  }
+  function closeModal() {
+    if (!activeModal) return;
+    activeModal.classList.remove("open"); activeModal.setAttribute("aria-hidden", "true");
+    activeModal.querySelectorAll("form").forEach(function (f) { f.reset(); var er = f.querySelector(".login-error"); if (er) er.hidden = true; });
+    document.body.classList.remove("modal-open"); activeModal = null;
+    if (prevFocus && prevFocus.focus) { var p = prevFocus; setTimeout(function () { p.focus(); }, 20); }
+    prevFocus = null;
+  }
+  document.querySelectorAll("[data-modal]").forEach(function (tr) {
+    tr.addEventListener("click", function (e) { e.preventDefault(); if (activeModal) closeModal(); openModal(tr.getAttribute("data-modal")); });
+  });
+  document.querySelectorAll("[data-switch]").forEach(function (b) {
+    b.addEventListener("click", function () { var n = b.getAttribute("data-switch"); closeModal(); openModal(n); });
+  });
+  document.querySelectorAll("[data-close-modal]").forEach(function (el) { el.addEventListener("click", closeModal); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && activeModal) closeModal(); });
+  document.getElementById("currentYear").textContent = String(new Date().getFullYear());
+
+  applyLanguage(currentLang);
+})();
+</script>
 <script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"52dcb4519d8d4457a4f931d7fad889d2","r":1,"spa":2}' integrity="sha512-L0ha0OXavK/8okipN9F8BtP84dg9DUhPERbBXzwI6dgTA55d2+yweo3pn5CSFYs45/r8md2+xvUPtTdvTNRfjA==" src="https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920" type="module"></script>
 </body>
 </html>
